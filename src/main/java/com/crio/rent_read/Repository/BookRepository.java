@@ -1,0 +1,10 @@
+package com.crio.rent_read.Repository;
+
+import com.crio.rent_read.Entity.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface BookRepository extends JpaRepository<Book,Long> {
+    
+}
