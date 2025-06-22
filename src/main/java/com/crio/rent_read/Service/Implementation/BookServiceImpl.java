@@ -3,8 +3,10 @@ package com.crio.rent_read.Service.Implementation;
 import com.crio.rent_read.DTO.RequestDTO.BookRequestDto;
 import com.crio.rent_read.DTO.RequestDTO.BookRequestWithIdDto;
 import com.crio.rent_read.Entity.Book;
+import org.springframework.transaction.annotation.Transactional;
 import com.crio.rent_read.Exceptions.ResourceNotFoundException;
 import com.crio.rent_read.Repository.BookRepository;
+import com.crio.rent_read.Repository.RentalRepository;
 import com.crio.rent_read.Service.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,6 +16,9 @@ public class BookServiceImpl implements BookService {
 
     @Autowired
     private BookRepository bookRepository;
+
+    @Autowired
+    private RentalRepository rentalRepository;
 
     @Override
     public Book createBook(BookRequestDto request) {
@@ -37,10 +42,12 @@ public class BookServiceImpl implements BookService {
         return bookRepository.save(b);
     }
 
+    @Transactional
     @Override
-    public void deleteBook(Long bookId) {
+    public void deleteBook(Long bookId) {   //add remove of rentals along with books and modify the repo method.
         // TODO Auto-generated method stub
         Book book=bookRepository.findById(bookId).orElseThrow(()-> new ResourceNotFoundException("book not found of id: "+bookId));
+        rentalRepository.deleteByBook(book);
         bookRepository.delete(book);
     }
     

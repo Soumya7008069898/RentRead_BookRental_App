@@ -15,5 +15,7 @@ public interface RentalRepository extends JpaRepository<Rental,Long> {
     boolean existsByBookAndReturnDateIsNull(Book book);
     //limit a user from taikng more than two books
     int countByUserAndReturnDateIsNull(User user);
+    //delete rentals when book is deleted 
+    void deleteByBook(Book book);
 
 }
