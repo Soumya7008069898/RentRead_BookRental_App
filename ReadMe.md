@@ -16,11 +16,12 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 1. Ensure MySQL is running and the database `test_db` exists.
 2. Set up `application.properties` accordingly.
 3. Run the application:
+
    ```bash
    ./gradlew bootRun
    ```
 
-    4.	Server starts at:
+   4. Server starts at:
 
 `	http://localhost:8081/`
 
@@ -51,16 +52,41 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 
 ## 🔐 Roles & Permissions
 
-| Role  | Permissions                               |
-| ----- | ----------------------------------------- |
-| ADMIN | Can create, update, delete books          |
-| USER  | Can rent & return books (max 2 at once)  |
+| Role  | Permissions                             |
+| ----- | --------------------------------------- |
+| ADMIN | Can create, update, delete books        |
+| USER  | Can rent & return books (max 2 at once) |
 
 ## 📦 Sample Credentials
 
 * **Admin** : Role must be set to `"ADMIN"` during signup.
 * **User** : Role is `"USER"` by default unless set to `"ADMIN"`.
 
+## ⚠️ Error Handling
+
+Returns meaningful HTTP responses:
+
+* `400 Bad Request`: Validation or rental limit issues
+* `403 Forbidden`: Unauthorized access
+* `404 Not Found`: Missing resources
+
+## 🧪 Testing
+
+Unit and integration tests use JUnit5, Mockito, and MockMvc.
+
+To run tests:
+
+bash
+
+```
+./gradlew test
+```
+
+Tests included:
+
+* `AuthServiceImplTest`
+* `BookServiceImplTest`
+* `RentalServiceImplTest`
 
 ## 📁 Directory Structure
 
@@ -79,3 +105,9 @@ com.crio.rent_read
 ├── Mapper/
 ├── Exception/
 ├── RentReadApplication.java
+│
+└── test/
+    └── Service/
+        ├── AuthServiceImplTest.java
+        ├── BookServiceImplTest.java
+        └── RentalServiceImplTest.java
