@@ -19,7 +19,7 @@ public class BookServiceImpl implements BookService {
 
     @Autowired
     private RentalRepository rentalRepository;
-
+    //service method for creating the book and returning it
     @Override
     public Book createBook(BookRequestDto request) {
         // TODO Auto-generated method stub
@@ -30,10 +30,11 @@ public class BookServiceImpl implements BookService {
         book.setAvailabilityStatus(request.getAvailabilityStatus());
         return bookRepository.save(book);
     }
-
+    //service method for updating the book and saving it 
     @Override
     public Book updateBook(Long Id,BookRequestWithIdDto book) {
         // TODO Auto-generated method stub
+        //finds the book if present in repository or not
         Book b=bookRepository.findById(Id).orElseThrow(()->new ResourceNotFoundException("Book not found of id: "+Id));
         b.setAuthor(book.getAuthor());
         b.setTitle(book.getTitle());
@@ -41,7 +42,7 @@ public class BookServiceImpl implements BookService {
         b.setGenre(book.getGenre());
         return bookRepository.save(b);
     }
-
+    //service method to delete the book.
     @Transactional
     @Override
     public void deleteBook(Long bookId) {   //add remove of rentals along with books and modify the repo method.

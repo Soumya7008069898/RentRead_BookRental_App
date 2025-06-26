@@ -11,14 +11,14 @@ import java.util.Map;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
-    // API 7 - Forbidden Access
+    // Forbidden Access
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex) {
         return buildErrorResponse("Access Denied: You don't have permission to perform this action",
                 HttpStatus.FORBIDDEN);
     }
 
-    // API 11 - Rental Limit Violation
+    // Rental Limit Violation 
     @ExceptionHandler(RentalLimitExceededException.class)
     public ResponseEntity<Object> handleRentalLimitExceeded(RentalLimitExceededException ex) {
         return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST);

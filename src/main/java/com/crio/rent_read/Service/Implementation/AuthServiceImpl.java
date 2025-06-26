@@ -24,14 +24,15 @@ public class AuthServiceImpl implements AuthService {
 
     @Autowired
     private AuthenticationManager authenticationManager;
-
+    //service method to register user.
     @Override
     public User registerUser(UserRequestDto request) {
         // TODO Auto-generated method stub
+        //setting the role if not present
         if(request.getRole()==null){
             request.setRole(Role.USER);
         }
-
+        //creating user
         User user=User.builder()
                   .firstname(request.getFirstName())
                   .lastname(request.getLastName())
@@ -42,7 +43,7 @@ public class AuthServiceImpl implements AuthService {
        
         return  userRepository.save(user);
     }
-
+    //service method to authenticate the user login and return the data(as per the requirement)
     @Override
     public User loginUser(LoginDto request) {
         // TODO Auto-generated method stub

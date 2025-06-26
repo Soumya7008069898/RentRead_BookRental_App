@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.crio.rent_read.Entity.Enum.Role;
-
+//Dto for registering/creating user
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

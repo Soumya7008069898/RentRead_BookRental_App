@@ -22,7 +22,7 @@ public class RentalController {
     
     @Autowired
     private RentalService rentalService;
-
+    //controller method which allows both roles to rent book(rental creation)
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @PostMapping("/users/{userId}/books/{bookId}")
     public ResponseEntity<RentalResponseDto> createRental(@PathVariable("userId") Long userId, @PathVariable("bookId") Long bookId){
@@ -30,14 +30,14 @@ public class RentalController {
         RentalResponseDto response=RentalMapper.converToDto(rental);
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
-
+    //controller method which allows both roles to return the book, updating the availavility status of book
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @PutMapping("/{rentalId}")
     public ResponseEntity<Void> returnBook(@PathVariable("rentalId") Long rentalId) {
         rentalService.returnBook(rentalId);
         return ResponseEntity.noContent().build();
     }
-
+    //controller method which allows both roles to fetch there list of active rentals of there own userid only.
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/active-rentals/users/{userId}")
     public ResponseEntity<List<RentalResponseDto>> getActiveRentals(@PathVariable("userId") Long userId){

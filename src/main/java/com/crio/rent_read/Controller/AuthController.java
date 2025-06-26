@@ -22,14 +22,14 @@ public class AuthController {
     
     @Autowired
     private AuthService authService;
-
+    //controller method for signup which is public endpoint
     @PostMapping("/signup")
     public ResponseEntity<UserResponseDto> registerUser(@Valid @RequestBody UserRequestDto request){
         User user=authService.registerUser(request);
         UserResponseDto response=UserMapper.convertToDto(user);
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
-
+    //controller method for login which is public endpoint
     @PostMapping("/login")
     public ResponseEntity<UserResponseDto> loginUser(@Valid @RequestBody LoginDto request){
         User user=authService.loginUser(request);

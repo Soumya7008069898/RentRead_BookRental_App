@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+//dto used for updating book (because we have to passID as parameter and also in requestbody as per the requirement)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

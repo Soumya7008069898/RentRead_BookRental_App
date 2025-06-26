@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDate;
-
+//return response for rental data
 @Data
 @Builder
 @NoArgsConstructor

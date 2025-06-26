@@ -25,7 +25,7 @@ public class BookController {
     
     @Autowired
     private BookService bookService;
-
+    //controller method which allows only ADMIN to create book
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<BookResponseDto> createBook(@Valid @RequestBody BookRequestDto request){
@@ -33,7 +33,7 @@ public class BookController {
         BookResponseDto response=BookMapper.convertToDto(book);
         return new ResponseEntity<>(response,HttpStatus.CREATED);
     }
-
+    //controller method which allows only ADMIN to update book
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{bookId}")
     public ResponseEntity<BookResponseDto> updateBook(@PathVariable("bookId") Long bookId,@Valid @RequestBody BookRequestWithIdDto request){
@@ -41,7 +41,7 @@ public class BookController {
         BookResponseDto response=BookMapper.convertToDto(book);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     } 
-
+    //controller method which allows only ADMIN role to delete book
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{bookId}")
     public ResponseEntity<Void> deleteBook(@PathVariable("bookId") Long bookId){

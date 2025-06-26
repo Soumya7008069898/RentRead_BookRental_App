@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.crio.rent_read.Entity.Enum.Role;
-
+//return the response for user data
 @Builder
 @Data
 @AllArgsConstructor

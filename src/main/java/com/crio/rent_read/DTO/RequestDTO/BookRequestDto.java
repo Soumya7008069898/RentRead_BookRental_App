@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.crio.rent_read.Entity.Enum.AvailabilityStatus;
 import com.crio.rent_read.Entity.Enum.Genre;
-
+//Dto used for creating book
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

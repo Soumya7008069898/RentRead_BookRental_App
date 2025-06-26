@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.crio.rent_read.Entity.Enum.AvailabilityStatus;
 import com.crio.rent_read.Entity.Enum.Genre;
-
+//returns the response for book data
 @Builder
 @Data
 @AllArgsConstructor
