@@ -9,7 +9,8 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 - **Build Tool**: Gradle
 - **Authentication**: Basic Auth (Admin/User roles)
 - **Test**: : JUnit5, Mockito
-- **Test Tool**: Postman, Python (for automated testing)
+- **Test Tool**: Python (for automated testing)
+- **API Testing Tool** : Postman
 
 ## 🚀 How to Run
 
@@ -29,10 +30,10 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 
 ### 🔐 Auth APIs
 
-| Method | Endpoint         | Description        |
-| ------ | ---------------- | ------------------ |
-| POST   | `/auth/signup` | User/Admin signup  |
-| POST   | `/auth/login`  | Login and get role |
+| Method | Endpoint         | Description            |
+| ------ | ---------------- | ---------------------- |
+| POST   | `/auth/signup` | User/Admin signup      |
+| POST   | `/auth/login`  | Login and get the user |
 
 ### 📘 Book APIs (ADMIN only)
 
@@ -52,10 +53,10 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 
 ## 🔐 Roles & Permissions
 
-| Role  | Permissions                             |
-| ----- | --------------------------------------- |
-| ADMIN | Can create, update, delete books        |
-| USER  | Can rent & return books (max 2 at once) |
+| Role  | Permissions                                       |
+| ----- | ------------------------------------------------- |
+| ADMIN | Register, login, can create, update, delete books |
+| USER  | Register, login, return books , can rent (max 2) |
 
 ## 📦 Sample Credentials
 
@@ -72,7 +73,7 @@ Returns meaningful HTTP responses:
 
 ## 🧪 Testing
 
-Unit and integration tests use JUnit5, Mockito, and MockMvc.
+Unit  tests using JUnit5, Mockito
 
 To run tests:
 
@@ -92,22 +93,46 @@ Tests included:
 
 com.crio.rent_read
 │
+├── Config/
+│   └── Security/
+│       └── SecurityConfig.java
+│
 ├── Controller/
-├── Service/
-│   ├── Interface/
-│   └── Implementation/
-├── Repository/
+│   ├── AuthController.java
+│   ├── BookController.java
+│   └── RentalController.java
+│
 ├── DTO/
 │   ├── RequestDTO/
 │   └── ResponseDTO/
+│
 ├── Entity/
+│   ├── Book.java
+│   ├── Rental.java
+│   ├── User.java
 │   └── Enum/
-├── Mapper/
+│
 ├── Exception/
+│
+├── Mapper/
+│
+├── Repository/
+│
+├── Service/
+│   ├── Interface/
+│   │   ├── AuthService.java
+│   │   ├── BookService.java
+│   │   └── RentalService.java
+│   └── Implementation/
+│       ├── AuthServiceImpl.java
+│       ├── BookServiceImpl.java
+│       ├── RentalServiceImpl.java
+│       └── UserServiceImpl.java
+│
 ├── RentReadApplication.java
 │
 └── test/
-    └── Service/
+    └── java/com/crio/rent_read/service/
         ├── AuthServiceImplTest.java
         ├── BookServiceImplTest.java
         └── RentalServiceImplTest.java
