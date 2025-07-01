@@ -1,8 +1,8 @@
-# RentRead - Online Book Rental System 📚
+# RentRead - Online Book Rental System 
 
 This is a Spring Boot-based RESTful API for an online book rental system called **RentRead**. It provides secure user authentication, role-based access control, book inventory management, and rental logic with constraints.
 
-## 🔧 Tech Stack
+## Tech Stack
 
 - **Backend**: Spring Boot
 - **Database**: MySQL (Database name: `test_db`)
@@ -12,7 +12,7 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 - **Test Tool**: Python (for automated testing)
 - **API Testing Tool** : Postman
 
-## 🚀 How to Run
+## How to Run
 
 1. Ensure MySQL is running and the database `test_db` exists.
 2. Set up `application.properties` accordingly.
@@ -26,16 +26,16 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 
 `	http://localhost:8081/`
 
-## 🛠️ API Endpoints
+## API Endpoints
 
-### 🔐 Auth APIs
+### Auth APIs
 
 | Method | Endpoint         | Description            |
 | ------ | ---------------- | ---------------------- |
 | POST   | `/auth/signup` | User/Admin signup      |
 | POST   | `/auth/login`  | Login and get the user |
 
-### 📘 Book APIs (ADMIN only)
+### Book APIs (ADMIN only)
 
 | Method | Endpoint             | Description             |
 | ------ | -------------------- | ----------------------- |
@@ -43,7 +43,7 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 | PUT    | `/books/{book_id}` | Update an existing book |
 | DELETE | `/books/{book_id}` | Delete a book           |
 
-### 📗 Rental APIs (USER only)
+### Rental APIs (USER only)
 
 | Method | Endpoint                                     | Description                  |
 | ------ | -------------------------------------------- | ---------------------------- |
@@ -51,19 +51,19 @@ This is a Spring Boot-based RESTful API for an online book rental system called 
 | PUT    | `/rentals/{rental_id}`                     | Return a rented book         |
 | GET    | `/rentals/active-rentals/users/{user_id}`  | Get active rentals of a user |
 
-## 🔐 Roles & Permissions
+## Roles & Permissions
 
 | Role  | Permissions                                       |
 | ----- | ------------------------------------------------- |
 | ADMIN | Register, login, can create, update, delete books |
 | USER  | Register, login, return books , can rent (max 2) |
 
-## 📦 Sample Credentials
+## Sample Credentials
 
 * **Admin** : Role must be set to `"ADMIN"` during signup.
 * **User** : Role is `"USER"` by default unless set to `"ADMIN"`.
 
-## ⚠️ Error Handling
+## Error Handling
 
 Returns meaningful HTTP responses:
 
@@ -71,7 +71,7 @@ Returns meaningful HTTP responses:
 * `403 Forbidden`: Unauthorized access
 * `404 Not Found`: Missing resources
 
-## 🧪 Testing
+## Testing
 
 Unit  tests using JUnit5, Mockito
 
@@ -89,7 +89,7 @@ Tests included:
 * `BookServiceImplTest`
 * `RentalServiceImplTest`
 
-## 📁 Directory Structure
+## Directory Structure
 
 com.crio.rent_read
 │
