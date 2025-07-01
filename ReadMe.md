@@ -1,6 +1,8 @@
-# RentRead - Online Book Rental System 
+# RentRead - Online Book Rental System
 
 This is a Spring Boot-based RESTful API for an online book rental system called **RentRead**. It provides secure user authentication, role-based access control, book inventory management, and rental logic with constraints.
+
+Author: Soumya Prakash Sahoo
 
 ## Tech Stack
 
